@@ -29,7 +29,7 @@ use const PHP_EOL;
 abstract class TestCase extends \PHPUnit\Framework\TestCase
 {
 
-	private const TAB_WIDTH = 4;
+	protected const TAB_WIDTH = 4;
 
 	/**
 	 * @param array<string, string|int|bool|array<int|string, (string|int|bool|null)>> $sniffProperties
@@ -73,7 +73,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 		}
 
 		$codeSniffer->ruleset->populateTokenListeners();
-		$codeSniffer->config->tabWidth = self::TAB_WIDTH;
+		$codeSniffer->config->tabWidth = static::TAB_WIDTH;
 
 		$file = new LocalFile($filePath, $codeSniffer->ruleset, $codeSniffer->config);
 		$file->process();
